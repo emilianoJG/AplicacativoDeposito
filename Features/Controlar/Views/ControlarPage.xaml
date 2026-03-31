@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:BasePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:AppDeposito.Control"
+             xmlns:conv="clr-namespace:AppDeposito.Features.Controlar"
+             x:Class="AppDeposito.Features.Controlar.Views.ControlarPage"
+             Title="CONTROLAR"
+             Shell.NavBarIsVisible="True">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <local:BasePage.ToolbarItems>
+        <ToolbarItem 
+             Text="Volver"
+             IconImageSource="volver.png"
+             Command="{Binding MenuVolverCommand}"
+             Priority="0"
+             Order="Default"/>
+    </local:BasePage.ToolbarItems>
+
+    <ContentPage.Resources>
+        <Style TargetType="ImageButton" x:Key="IconButtonStyle">
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Setter Property="HeightRequest" Value="25"/>
+            <Setter Property="WidthRequest" Value="25"/>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup Name="CommonStates">
+                        <VisualState Name="Normal"/>
+                        <VisualState Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Opacity" Value="0.6"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+        <conv:PerdidoConvert x:Key="PerdidoConvert" />
+    </ContentPage.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <VerticalStackLayout Grid.Row="0" Padding="0" Spacing="0">
+            <!-- UBICACIÓN -->
+            <Grid ColumnDefinitions="*, Auto">
+                <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+                    <Label Text="Posición:"
+                       VerticalOptions="Center"
+                       FontAttributes="Bold"
+                       FontSize="Large" />
+                    <local:ScanEntry
+                        x:Name="entryUbicacion"
+                        Text="{Binding Ubicacion}"
+                        Placeholder="Ingrese Posición"
+                        EnterPressed="entryUbicacion_EnterPressed"
+                        WidthRequest="140"
+                        HorizontalOptions="Start"
+                        FontSize="Large"
+                        IsEnabled="{Binding UbicacionHabilitado}"/>
+                    <ImageButton                        
+                        Source="clear.png"
+                        Command="{Binding VaciarUbicacionCommand}"
+                        Style="{StaticResource IconButtonStyle}"
+                        VerticalOptions="Center"
+                        IsVisible="{Binding MostrarBulto}"/>
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- BULTO -->
+            <Grid ColumnDefinitions="*, Auto"
+              IsVisible="{Binding MostrarBulto}">
+                <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+                    <Label Text="Nº Bulto:"
+                       VerticalOptions="Center"
+                       FontAttributes="Bold"
+                       FontSize="Large"/>
+                    <local:ScanEntry
+                    x:Name="entryBulto"
+                    Text="{Binding Bulto}"
+                    Placeholder="Nº Bulto"
+                    EnterPressed="entryBulto_EnterPressed"                    
+                    WidthRequest="180"
+                    HorizontalOptions="Start"
+                    FontSize="Large" />
+                </HorizontalStackLayout>
+            </Grid>
+            
+            <!-- BOTON FINALIZAR -->
+            <Grid ColumnDefinitions="*, Auto">
+                <Button
+                    Text="Finalizar"
+                    Command="{Binding CierreControlCommand}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    IsVisible="{Binding MostrarBulto}"
+                    Margin="0,0,0,10"
+                    FontSize="Large"
+                    Padding="20,10" />
+            </Grid>
+            
+            <!-- LOADING -->
+            <ActivityIndicator 
+                HeightRequest="30"
+                Color="Blue"
+                IsRunning="True"
+                IsVisible="{Binding IsLoadingVisible}" />
+            
+            <!-- TÍTULOS FIJOS PARA LA LISTA -->
+            <Grid x:Name="headerBultos" ColumnSpacing="1" Padding="5" BackgroundColor="#eee">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="1.5*"/>
+                    <ColumnDefinition Width="0.9*"/>
+                    <ColumnDefinition Width="30"/>
+                </Grid.ColumnDefinitions>
+                <Label Text="Bulto" FontAttributes="Bold" Grid.Column="0" FontSize="Medium"/>
+                <Label Text="Artículo" FontAttributes="Bold" Grid.Column="1" FontSize="Medium"/>
+                <Label Text="Marca" FontAttributes="Bold" Grid.Column="2" FontSize="Medium"/>
+                <Label Text="Cant." FontAttributes="Bold" Grid.Column="3" FontSize="Medium"/>
+                <Label Text="" FontAttributes="Bold" Grid.Column="4" FontSize="Medium"/>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- TABLA -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Bultos}"
+                        Margin="0,0,0,5"
+                        ItemsLayout="VerticalList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="1.2*,2*,1.5*,0.9*,30" Padding="2,10" BackgroundColor="{Binding ColorFondo}">
+                        <Label Text="{Binding Bultos.Codigo}" Grid.Column="0" FontSize="Small" HorizontalOptions="Start"/>
+                        <Label Text="{Binding Bultos.Articulo}" Grid.Column="1" FontSize="Small" HorizontalOptions="Start"/>
+                        <Label Text="{Binding Bultos.Marca}" Grid.Column="2" FontSize="Small" HorizontalOptions="Start"/>
+                        <Label Text="{Binding Bultos.Cantidad}" Grid.Column="3" FontSize="Small" HorizontalOptions="Start"/>
+                        <Label Text="{Binding Bultos.Perdido, Converter={StaticResource PerdidoConvert}}" Grid.Column="4" 
+                               FontSize="Medium"  HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <!-- TOTAL DE BULTOS -->
+        <VerticalStackLayout Grid.Row="2" Padding="1" Spacing="0" Background="Goldenrod">
+            <Label
+               Text="{Binding TotalItems, StringFormat='Items: {0}'}"
+               HorizontalOptions="End"
+               FontSize="Medium"
+               Margin="0,0,0,1"
+               IsVisible="{Binding MostrarBulto}"/>
+        </VerticalStackLayout>
+
+    </Grid>
+</local:BasePage>

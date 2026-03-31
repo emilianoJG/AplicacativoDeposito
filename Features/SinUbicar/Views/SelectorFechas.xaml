@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppDeposito.Features.SinUbicar.Views.SelectorFechas"
+             xmlns:models="clr-namespace:AppDeposito.Features.SinUbicar.Models"
+             Title="SelectorFechas">
+    <VerticalStackLayout Padding="20">
+
+        <Label Text="Seleccionar fechas"
+               FontSize="Large"
+               FontAttributes="Bold"/>
+
+        <CollectionView x:Name="cvFechas"
+                ItemsSource="{Binding Fechas}"
+                SelectionMode="Multiple"
+                SelectionChanged="OnSelectionChanged">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="12" Margin="5"
+                        BackgroundColor="LightGray">
+                        <Label Text="{Binding ., StringFormat='{0:yyyy-MM-dd}'}"
+                           FontSize="Medium"
+                           VerticalOptions="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <Button Text="Confirmar"
+        Clicked="OnConfirmarClicked"/>
+
+    </VerticalStackLayout>
+</ContentPage>

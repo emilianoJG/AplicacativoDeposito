@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:BasePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:AppDeposito.Control"
+             x:Class="AppDeposito.Features.Menu.Views.MenuPage"
+             Title="MENU APP DEPOSITO">
+    <local:BasePage.ToolbarItems>
+        <ToolbarItem 
+        Text="Salir"
+        IconImageSource="exit.png"
+        Clicked="OnSalirClicked"
+        Priority="0"
+        Order="Default"
+    />
+    </local:BasePage.ToolbarItems>
+    <Grid>
+        <VerticalStackLayout Spacing="20" HorizontalOptions="Center">
+
+            <HorizontalStackLayout Margin="0,10" Spacing="15" HorizontalOptions="Center">
+                <!-- BOTON CONTROLAR -->
+                <Frame HeightRequest="90"
+                    WidthRequest="90"
+                    CornerRadius="15"
+                    HasShadow="True"
+                    Padding="0">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IControlar_Clicked" />
+                    </Frame.GestureRecognizers>
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#2196F3" Offset="0.0"/>
+                            <GradientStop Color="#0D47A1" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="0">
+                        <Label Text="R"
+                            FontAttributes="Bold"
+                            FontSize="50"
+                            TextColor="White"
+                            HorizontalOptions="Center"/>
+                        <Label Text="CONTROLAR"
+                            FontSize="11"
+                            TextColor="White"
+                            HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- BOTON SIN UBICACIÓN -->
+                <Frame x:Name="FrameSinUbicacion" 
+                    HeightRequest="90"
+                    WidthRequest="90"
+                    HasShadow="True"
+                    Padding="0">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="ISinUbicar_Clicked" />
+                    </Frame.GestureRecognizers>
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#f77cf3" Offset="0.0"/>
+                            <GradientStop Color="#851d81" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="0">
+                        <Label Text="SU"
+                            FontAttributes="Bold"
+                            FontSize="50"
+                            TextColor="White"
+                            HorizontalOptions="Center"/>
+                        <Label Text="SIN UBICAR"
+                            FontSize="11"
+                            TextColor="White"
+                            HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- BOTON BAJA -->
+                <Frame x:Name="FrameBaja"
+                     HeightRequest="90"
+                     WidthRequest="90"
+                     HasShadow="True"
+                     Padding="0">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="IBaja_Clicked" />
+                    </Frame.GestureRecognizers>
+                    <Frame.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#7cf795" Offset="0.0"/>
+                            <GradientStop Color="#14912e" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Frame.Background>
+                    <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="0">
+                        <Label Text="B"
+                             FontAttributes="Bold"
+                             FontSize="50"
+                             TextColor="White"
+                             HorizontalOptions="Center"/>
+                        <Label Text="BAJA"
+                             FontSize="11"
+                             TextColor="White"
+                             HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Margin="0,10" Spacing="15" HorizontalOptions="Center">
+
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <Grid
+            BackgroundColor="#D32F2F"
+            Padding="5"
+            VerticalOptions="End"
+            HeightRequest="30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Label
+                    x:Name="lblUser"
+                    Grid.Column="0"
+                    FontSize="15"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Start" />
+            <Label
+                    x:Name="lblVersion"
+                    Grid.Column="1"
+                    FontSize="12"
+                    TextColor="White"
+                    VerticalOptions="Center"
+                    HorizontalOptions="End" />
+        </Grid>
+
+    </Grid>
+</local:BasePage>

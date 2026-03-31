@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:BasePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:AppDeposito.Control"
+             xmlns:conv="clr-namespace:AppDeposito.Features.Controlar"
+             x:Class="AppDeposito.Features.SinUbicar.Views.SinUbicarPage"
+             Title="SIN UBICAR"
+             Shell.NavBarIsVisible="True">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <local:BasePage.ToolbarItems>
+        <ToolbarItem 
+             Text="Volver"
+             IconImageSource="volver.png"
+             Command="{Binding MenuVolverCommand}"
+             Priority="0"
+             Order="Default"/>
+    </local:BasePage.ToolbarItems>
+
+    <ContentPage.Resources>
+        <Style TargetType="ImageButton" x:Key="IconButtonStyle">
+            <Setter Property="BackgroundColor" Value="Transparent"/>
+            <Setter Property="HeightRequest" Value="25"/>
+            <Setter Property="WidthRequest" Value="25"/>
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup Name="CommonStates">
+                        <VisualState Name="Normal"/>
+                        <VisualState Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Opacity" Value="0.6"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+        <conv:PerdidoConvert x:Key="PerdidoConvert" />
+    </ContentPage.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <VerticalStackLayout Grid.Row="0" Padding="0" Spacing="0">
+            <!-- UBICACIÓN -->
+            <Grid ColumnDefinitions="*, Auto">
+                <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+                    <Label Text="Posición:"
+                       VerticalOptions="Center"
+                       FontAttributes="Bold"
+                       FontSize="Large" />
+                    <local:ScanEntry
+                        x:Name="entryUbicacion"
+                        Text="{Binding Ubicacion}"
+                        Placeholder="Ingrese Posición"
+                        EnterPressed="entryUbicacion_EnterPressed"
+                        WidthRequest="140"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Start"
+                        FontSize="Large"
+                        IsEnabled="{Binding UbicacionHabilitado}"/>
+                    <ImageButton                        
+                        Source="clear.png"
+                        Command="{Binding VaciarCommand}"
+                        Style="{StaticResource IconButtonStyle}"
+                        VerticalOptions="Center"
+                        IsVisible="{Binding MarcasVisible}"/>
+                </HorizontalStackLayout>
+            </Grid>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+
+                <!-- SELECTO DE MARCAS -->
+                <HorizontalStackLayout VerticalOptions="Center" IsVisible="{Binding MarcasVisible}">
+                    <Label Text="Marca:"
+                       VerticalOptions="Center"
+                       FontAttributes="Bold"
+                       FontSize="Medium" />
+                    <Picker
+                        x:Name="pickerMarca"
+                        Title="Selecionar Marca"
+                        ItemsSource="{Binding Marcas}"
+                        SelectedItem="{Binding MarcaSeleccionada}"                                            
+                        HorizontalOptions="Center"
+                        FontSize="Medium"
+                        WidthRequest="80"
+                        FontAttributes="Bold"
+                        IsEnabled="{Binding MarcaHabilitado}"/>
+                    <ImageButton                        
+                        Source="siguiente.png"
+                        Command="{Binding SelectMarcaCommand}"
+                        Style="{StaticResource IconButtonStyle}"
+                        VerticalOptions="Center"
+                        HeightRequest="40"
+                        WidthRequest="40"
+                        IsVisible="{Binding SiguienteVisible}"/>
+                </HorizontalStackLayout>
+
+                <!-- SELECTOR DE FECHAS -->
+                <HorizontalStackLayout VerticalOptions="Center" IsVisible="{Binding FechaVisible}">
+                    <Label Text="Ingreso:"
+                       VerticalOptions="Center"
+                       FontAttributes="Bold"
+                       FontSize="Medium" />
+                    <Label 
+            Text="{Binding TextoFechasSeleccionadas}"
+            FontAttributes="Bold"
+            FontSize="Medium"
+            VerticalOptions="Center"
+            TextColor="Blue"/>
+
+                    <ImageButton                        
+                        Source="siguiente.png"
+                        Command="{Binding SelectFechaCommand}"
+                        Style="{StaticResource IconButtonStyle}"
+                        VerticalOptions="Center"
+                        HeightRequest="40"
+                        WidthRequest="40"
+                        IsVisible="{Binding SiguienteFVisible}"/>
+                </HorizontalStackLayout>
+
+            </HorizontalStackLayout>
+
+            <!-- BULTO -->
+            <Grid ColumnDefinitions="*, Auto"
+                IsVisible="{Binding MostrarBulto}">
+                <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+                    <Label Text="Nº Bulto:"
+                        VerticalOptions="Center"
+                        FontAttributes="Bold"
+                        FontSize="Large"/>
+                    <local:ScanEntry
+                         x:Name="entryBulto"
+                         Text="{Binding Bulto}"
+                         Placeholder="Nº Bulto"
+                         EnterPressed="entryBulto_EnterPressed"
+                         FontAttributes="Bold"
+                         WidthRequest="100"
+                         HorizontalOptions="Start"
+                         FontSize="Medium"
+                        IsEnabled="{Binding BultoHabilitado}"/>
+                    <Button Text="Finalizar"
+                         Command="{Binding SelectFinalizarCommand}"
+                         WidthRequest="110"
+                         HorizontalOptions="Center"                         
+                         FontSize="Medium"
+                         FontAttributes="Bold"/>
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- LOADING -->
+            <ActivityIndicator 
+                HeightRequest="30"
+                Color="Blue"
+                IsRunning="True"
+                IsVisible="{Binding IsLoadingVisible}" />
+
+            <!-- TÍTULOS FIJOS PARA LA LISTA -->
+            <Grid x:Name="headerBultos" ColumnSpacing="1" Margin="0,20,0,0" Padding="5" BackgroundColor="#eee" IsVisible="{Binding TablaVisible}" >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="1.5*"/>
+                    <ColumnDefinition Width="0.9*"/>
+                    <ColumnDefinition Width="30"/>
+                </Grid.ColumnDefinitions>
+                <Label Text="Bulto" FontAttributes="Bold" Grid.Column="0" FontSize="Medium"/>
+                <Label Text="Artículo" FontAttributes="Bold" Grid.Column="1" FontSize="Medium"/>
+                <Label Text="Marca" FontAttributes="Bold" Grid.Column="2" FontSize="Medium"/>
+                <Label Text="Cant." FontAttributes="Bold" Grid.Column="3" FontSize="Medium"/>
+                <Label Text="" FontAttributes="Bold" Grid.Column="4" FontSize="Medium"/>
+            </Grid>
+        </VerticalStackLayout>
+
+        <!-- TABLA -->
+        <CollectionView Grid.Row="1"
+                 ItemsSource="{Binding Bultos}"
+                 Margin="0,0,0,5"
+                 ItemsLayout="VerticalList"
+                 IsVisible="{Binding TablaVisible}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="1.2*,2*,1.5*,0.9*,30" Padding="2,10" BackgroundColor="{Binding ColorFondo}">
+                        <Label Text="{Binding Codigo}" Grid.Column="0" FontSize="Small" HorizontalOptions="Start"/>
+                        <Label Text="{Binding Articulo}" Grid.Column="1" FontSize="Small" HorizontalOptions="Start"/>
+                        <Label Text="{Binding Marca}" Grid.Column="2" FontSize="Small" HorizontalOptions="Start"/>
+                        <Label Text="{Binding Cantidad}" Grid.Column="3" FontSize="Small" HorizontalOptions="Start"/>
+                        <Label Text="{Binding Perdido, Converter={StaticResource PerdidoConvert}}" Grid.Column="4" 
+                        FontSize="Medium"  HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- NUEVA UBICACION A BULTO SELECCIONADO -->
+        <VerticalStackLayout Grid.Row="2" HorizontalOptions="Center" IsVisible="{Binding NewUbicacionVisible}">
+            <HorizontalStackLayout Spacing="5" BackgroundColor="BurlyWood">
+                <Label Text="NUEVA POSICION:"
+                        VerticalOptions="Center"
+                        FontAttributes="Bold"
+                        FontSize="Large"/>
+                <local:ScanEntry
+                     x:Name="entryNewUbicacion"
+                     Text="{Binding NewUbicacion}"
+                    EnterPressed="entryNewUbicacion_EnterPressed"
+                     Placeholder="Posición"                     
+                     WidthRequest="140"
+                     FontAttributes="Bold"
+                     HorizontalOptions="Start"
+                     FontSize="Large"/>
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+    </Grid>
+
+</local:BasePage>

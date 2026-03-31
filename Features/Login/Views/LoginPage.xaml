@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<local:BasePage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:AppDeposito.Control"
+             x:Class="AppDeposito.Features.Login.Views.LoginPage"
+             Title="App Deposito - Login"
+             Background="#e0e0eb">
+    <local:BasePage.ToolbarItems>
+        <ToolbarItem 
+            Text="Salir"
+            IconImageSource="exit"
+            Clicked="OnSalirClicked"
+            Priority="0"
+            Order="Default"            
+        />
+    </local:BasePage.ToolbarItems>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="10" Spacing="30">
+
+                <!-- Usuario -->
+                <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+                    <Label Text="Usuarios:"
+                       VerticalOptions="Center"
+                       FontSize="Medium"
+                       FontAttributes="Bold"/>
+                    <Entry x:Name="entryUsuario"
+                       Keyboard="Numeric"
+                       Loaded="entryUsuario_Loaded"
+                       FontSize="Medium"
+                       WidthRequest="150"
+                        HorizontalOptions="Start"/>
+                </HorizontalStackLayout>
+
+                <!-- Botón login y loading -->
+                <VerticalStackLayout>
+                    <Button Text="Login"
+                        WidthRequest="150"
+                        HorizontalOptions="Center"
+                        Clicked="Login"
+                         FontSize="Medium"
+                        FontAttributes="Bold"
+                        Background="Red"/>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator 
+            HeightRequest="60"
+            WidthRequest="60"
+            Color="Blue"
+            IsRunning="{Binding IsLoadingVisible}"
+            IsVisible="{Binding IsLoadingVisible}"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            BackgroundColor="transparent" 
+        />
+    </Grid>
+
+</local:BasePage>

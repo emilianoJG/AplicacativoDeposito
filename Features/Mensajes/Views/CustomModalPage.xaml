@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppDeposito.Features.Mensajes.Views.CustomModalPage"
+             BackgroundColor="#80000000">
+
+    <Border
+        VerticalOptions="Center"
+        HorizontalOptions="Center"
+        StrokeThickness="0"
+        BackgroundColor="White"
+        StrokeShape="RoundRectangle 20">
+
+        <Grid MaximumWidthRequest="350"
+              MinimumWidthRequest="250">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Fila 0: TÍTULO ROJO -->
+            <VerticalStackLayout  x:Name="FilaTitulo"
+                                 Grid.Row="0"
+                                 BackgroundColor="#FF4D4D"
+                                 Padding="15">
+                <Label x:Name="LblTitulo"
+                       TextColor="White"
+                       FontSize="25"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold"/>
+            </VerticalStackLayout>
+
+            <!-- Fila 1: CUERPO -->
+            <VerticalStackLayout Grid.Row="1"
+                                 BackgroundColor="White"
+                                 Padding="20">
+                <Label x:Name="LblMensaje"
+                       FontSize="18"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Fila 2: BOTONERA -->
+            <VerticalStackLayout Grid.Row="2"
+                                 BackgroundColor="White"
+                                 Padding="0,10,0,20">
+                <HorizontalStackLayout x:Name="Botonera"
+                                       Spacing="18"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+            </VerticalStackLayout>
+
+        </Grid>
+    </Border>
+
+</ContentPage>
